@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jayalakshmi Kizhakkel — Data-driven Product Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#231815;
+    --surface:#2F2119;
+    --surface-2:#4A2E27;
+    --text:#F5EFC6;
+    --text-dim:#B9AD86;
+    --accent:#A5BCD6;
+    --accent-soft:#A5BCD633;
+    --accent-2:#8B2530;
+    --line:rgba(242,238,227,0.12);
+    --line-strong:rgba(242,238,227,0.22);
+    --radius:2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Manrope', -apple-system, sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{ font-family:'Bodoni Moda', serif; font-weight:500; letter-spacing:-0.005em; }
+  a{ color:inherit; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 32px; }
+  img,svg{ max-width:100%; display:block; }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(20,21,27,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .nav-name{ font-family:'Bodoni Moda', serif; font-size:1.05rem; }
+  .nav-links{ display:flex; gap:28px; list-style:none; font-size:0.88rem; }
+  .nav-links a{ text-decoration:none; color:var(--text-dim); transition:color .2s; }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-links li:last-child a{
+    color:var(--bg); background:var(--accent); padding:8px 16px; border-radius:var(--radius);
+  }
+  .nav-links li:last-child a:hover{ color:var(--bg); opacity:0.9; }
+  @media (max-width:720px){ .nav-links{ display:none; } }
+
+  /* HERO */
+  header.hero{ padding:96px 0 72px; border-bottom:1px solid var(--line); }
+  .hero-grid{ display:grid; grid-template-columns:1.5fr 1fr; gap:56px; align-items:end; }
+  @media (max-width:860px){ .hero-grid{ grid-template-columns:1fr; } }
+  .hero h1{ font-size:clamp(2.3rem, 5vw, 3.6rem); line-height:1.08; max-width:16ch; }
+  .hero .role{ margin-top:18px; font-size:1.05rem; color:var(--text-dim); max-width:46ch; }
+  .hero .loc{ margin-top:22px; font-size:0.85rem; color:var(--accent-2); letter-spacing:0.02em; }
+  .stat-list{ display:flex; flex-direction:column; gap:22px; border-left:1px solid var(--line-strong); padding-left:24px; }
+  .stat-list .num{ font-family:'Bodoni Moda', serif; font-size:1.9rem; color:var(--accent); }
+  .stat-list .label{ font-size:0.82rem; color:var(--text-dim); margin-top:2px; }
+
+  /* SECTION generic */
+  section{ padding:80px 0; border-bottom:1px solid var(--line); }
+  .eyebrow-none{ } /* intentionally no eyebrow labels per design guidance */
+  .section-head{ display:grid; grid-template-columns:1fr 1.6fr; gap:40px; margin-bottom:48px; }
+  @media (max-width:760px){ .section-head{ grid-template-columns:1fr; } }
+  .section-head h2{ font-size:1.9rem; }
+  .section-head p{ color:var(--text-dim); max-width:52ch; }
+
+  /* ABOUT */
+  .about-body{ display:grid; grid-template-columns:1fr 1fr; gap:64px; }
+  @media (max-width:760px){ .about-body{ grid-template-columns:1fr; } }
+  .about-body p{ margin-bottom:16px; color:var(--text-dim); }
+  .about-body strong{ color:var(--text); font-weight:600; }
+  .pill-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+  .pill{ font-size:0.78rem; border:1px solid var(--line-strong); padding:6px 12px; border-radius:20px; color:var(--text-dim); }
+
+  /* CASE STUDIES */
+  .case{ padding:64px 0; border-bottom:1px solid var(--line); }
+  .case-grid{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .case.reverse .case-grid{ direction:rtl; }
+  .case.reverse .case-grid > *{ direction:ltr; }
+  @media (max-width:860px){ .case-grid{ grid-template-columns:1fr; direction:ltr !important; } }
+  .case-tag{ font-size:0.8rem; color:var(--accent-2); margin-bottom:10px; }
+  .case h3{ font-size:1.7rem; margin-bottom:14px; }
+  .case p{ color:var(--text-dim); margin-bottom:14px; }
+  .case .meta{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; margin-bottom:18px; }
+  .case .meta span{ font-size:0.76rem; color:var(--text-dim); border:1px solid var(--line); padding:4px 10px; border-radius:20px; }
+  .case a.link{ font-size:0.88rem; color:var(--accent); text-decoration:none; border-bottom:1px solid var(--accent-soft); padding-bottom:2px; }
+  .case a.link:hover{ border-color:var(--accent); }
+  .visual-panel{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px; min-height:280px; display:flex; align-items:center; justify-content:center;
+  }
+  .concept-badge{
+    display:inline-block; font-size:0.72rem; color:var(--bg); background:var(--accent);
+    padding:4px 10px; border-radius:20px; margin-bottom:14px; font-weight:600;
+  }
+
+  /* TOOLKIT */
+  .toolkit-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+  @media (max-width:760px){ .toolkit-grid{ grid-template-columns:1fr; } }
+  .toolkit-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px; }
+  .toolkit-card h4{ font-family:'Bodoni Moda', serif; font-weight:500; font-size:1.1rem; margin-bottom:14px; color:var(--accent); }
+  .toolkit-card ul{ list-style:none; color:var(--text-dim); font-size:0.9rem; }
+  .toolkit-card li{ padding:5px 0; border-bottom:1px dashed var(--line); }
+  .toolkit-card li:last-child{ border-bottom:none; }
+
+  /* CREDENTIALS */
+  .cred-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+  @media (max-width:760px){ .cred-grid{ grid-template-columns:1fr; } }
+  .cred-item{ border-left:2px solid var(--accent); padding-left:18px; }
+  .cred-item .when{ font-size:0.78rem; color:var(--accent-2); }
+  .cred-item h4{ font-family:'Bodoni Moda', serif; font-weight:500; font-size:1.1rem; margin:4px 0 4px; }
+  .cred-item p{ color:var(--text-dim); font-size:0.9rem; }
+
+  /* FOOTER */
+  footer{ padding:72px 0 56px; }
+  .footer-grid{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:32px; }
+  footer h2{ font-size:2rem; max-width:14ch; }
+  .footer-links{ display:flex; flex-direction:column; gap:10px; align-items:flex-end; }
+  .footer-links a{ text-decoration:none; color:var(--text-dim); font-size:0.95rem; }
+  .footer-links a:hover{ color:var(--accent); }
+  .footer-note{ margin-top:40px; font-size:0.78rem; color:var(--text-dim); border-top:1px solid var(--line); padding-top:20px; }
+
+  /* small chart helper */
+  .chart-caption{ font-size:0.72rem; color:var(--text-dim); margin-top:10px; text-align:center; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-name">Jayalakshmi Kizhakkel</div>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#toolkit">Toolkit</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#contact">Get in touch</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Data, translated into interfaces people actually trust.</h1>
+      <p class="role">I'm a data analyst who moved into product design because I kept noticing the same gap: the insight was right there in the numbers, but the interface around it made people give up before they found it. I design the interfaces now.</p>
+      <p class="loc">Warwick, UK — MSc Management of Information Systems &amp; Technology, Coventry University</p>
+    </div>
+    <div class="stat-list">
+      <div>
+        <div class="num">1,500+</div>
+        <div class="label">dealership datasets analysed into pricing &amp; performance reporting</div>
+      </div>
+      <div>
+        <div class="num">0.98 AUC</div>
+        <div class="label">predictive model shipped as a live monitoring dashboard</div>
+      </div>
+      <div>
+        <div class="num">5+</div>
+        <div class="label">executive reports that directly informed business decisions</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>About</h2>
+      <p>Why a data analyst is applying to design brand-performance dashboards.</p>
+    </div>
+    <div class="about-body">
+      <p>I spent just over a year as a <strong>Junior Data Analyst at Decisionattic</strong> (now Dunboxed), building ETL pipelines and Power BI dashboards on top of commercial datasets from 1,500+ dealerships for an automotive client. My job was to take something genuinely messy and make it legible enough that a regional manager could act on it in a five-minute glance. That's the same job Discover is doing for brand teams, just with media mentions instead of dealership sales.</p>
+      <p>Along the way I got curious about the other half of that problem — not just <em>what</em> the data says, but <em>how</em> someone actually reads it. That curiosity took me through a Human-Computer Interaction certification with IIT Delhi (via NPTEL) and into hands-on UI/UX work: design systems, prototyping, and data visualisation design in Figma.</p>
+      <p>I'm currently completing my MSc in Management of Information Systems and Technology at Coventry University, and I'm particularly drawn to fashion and luxury as a category — where brand perception is the product, and where a metric like MIV only matters if the interface around it makes the "why" obvious, not just the "what."</p>
+      <div class="pill-row">
+        <span class="pill">Figma</span>
+        <span class="pill">Power BI / DAX</span>
+        <span class="pill">R-Shiny</span>
+        <span class="pill">Python (Pandas)</span>
+        <span class="pill">SQL</span>
+        <span class="pill">User research</span>
+        <span class="pill">Design systems</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <p>Three real projects and one concept, chosen to show the same thread: turning dense data into something a non-analyst can use in the moment.</p>
+    </div>
+  </div>
+
+  <!-- CASE STUDY 1: DISCOVER CONCEPT (LAUNCHMETRICS) -->
+  <div class="case">
+    <div class="wrap case-grid">
+      <div>
+        <span class="concept-badge">Concept — designed for this application</span>
+        <div class="case-tag">Launchmetrics Discover · Competitive benchmarking</div>
+        <h3>Making "why did our MIV move?" answerable in one screen</h3>
+        <p>Discover already tells a brand what their Media Impact Value is. The harder question is <em>why it moved</em> relative to competitors — which Voice, channel or region actually drove the swing. I sketched a benchmarking view that answers that directly, instead of leaving a PR manager to cross-reference three separate reports.</p>
+        <p>The concept sits three brands side by side on the same MIV scale, broken down by Owned, Earned and Social — then lets you drill into the single Voice responsible for the delta. It's designed for the moment right after a runway show or campaign launch, when someone needs the "why" in under a minute, not a full report.</p>
+        <div class="meta">
+          <span>Speculative product design</span>
+          <span>Data-to-interface</span>
+          <span>Fashion &amp; luxury context</span>
+        </div>
+      </div>
+      <div class="visual-panel">
+        <svg viewBox="0 0 360 260" width="100%">
+          <text x="0" y="18" fill="var(--text-dim)" font-size="10" font-family="Manrope">MIV benchmark — FW26 launch week</text>
+          <!-- Your brand -->
+          <text x="0" y="48" fill="#F5EFC6" font-size="10">Your Brand</text>
+          <rect x="90" y="38" width="150" height="14" fill="#A5BCD6"/>
+          <rect x="90" y="38" width="90" height="14" fill="#8B2530"/>
+          <text x="248" y="49" fill="var(--text-dim)" font-size="9">$4.2M</text>
+          <!-- Competitor A -->
+          <text x="0" y="78" fill="#F5EFC6" font-size="10">Competitor A</text>
+          <rect x="90" y="68" width="110" height="14" fill="#A5BCD6" opacity="0.55"/>
+          <rect x="90" y="68" width="60" height="14" fill="#8B2530" opacity="0.55"/>
+          <text x="208" y="79" fill="var(--text-dim)" font-size="9">$3.1M</text>
+          <!-- Competitor B -->
+          <text x="0" y="108" fill="#F5EFC6" font-size="10">Competitor B</text>
+          <rect x="90" y="98" width="70" height="14" fill="#A5BCD6" opacity="0.55"/>
+          <rect x="90" y="98" width="35" height="14" fill="#8B2530" opacity="0.55"/>
+          <text x="168" y="109" fill="var(--text-dim)" font-size="9">$2.0M</text>
+
+          <line x1="0" y1="132" x2="360" y2="132" stroke="var(--line-strong)"/>
+          <text x="0" y="152" fill="var(--text-dim)" font-size="9">Driving this delta —</text>
+          <rect x="0" y="164" width="360" height="70" fill="var(--surface-2)" rx="2"/>
+          <circle cx="24" cy="190" r="12" fill="#A5BCD6" opacity="0.85"/>
+          <text x="46" y="188" fill="#F5EFC6" font-size="10">Top Voice: Mark Lee (Owned + Social)</text>
+          <text x="46" y="204" fill="var(--text-dim)" font-size="9">Contributed $1.1M of the $4.2M total</text>
+          <rect x="24" y="212" width="220" height="6" fill="var(--line-strong)" rx="3"/>
+          <rect x="24" y="212" width="140" height="6" fill="#A5BCD6" rx="3"/>
+        </svg>
+        <div class="chart-caption">Illustrative data — concept mock, not a real client dashboard</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE STUDY 2: PREDICTIVE MAINTENANCE -->
+  <div class="case reverse">
+    <div class="wrap case-grid">
+      <div>
+        <div class="case-tag">Personal project · R, Azure Databricks, R-Shiny</div>
+        <h3>A fleet dashboard for a model nobody would otherwise trust</h3>
+        <p>I built a predictive maintenance classifier on 500,000 sensor records, comparing Decision Tree, SVM and Random Forest models, handling class imbalance with SMOTE. The best model hit 0.98 AUC — but a strong model score means nothing to a maintenance team unless they can see which specific vehicles need attention this week.</p>
+        <p>So I deployed it behind an interactive R-Shiny dashboard: live sensor monitoring, a fleet-risk view ranked by urgency, and automated scheduling suggestions. The goal was to compress a data science pipeline into a screen a non-technical operations lead could act on without reading a model summary.</p>
+        <div class="meta">
+          <span>End-to-end ML pipeline</span>
+          <span>SMOTE / class imbalance</span>
+          <span>Interactive dashboard design</span>
+        </div>
+      </div>
+      <div class="visual-panel">
+        <svg viewBox="0 0 360 260" width="100%">
+          <text x="0" y="18" fill="var(--text-dim)" font-size="10">Fleet risk monitor</text>
+          <!-- gauge -->
+          <circle cx="70" cy="80" r="42" fill="none" stroke="var(--line-strong)" stroke-width="8"/>
+          <circle cx="70" cy="80" r="42" fill="none" stroke="#8B2530" stroke-width="8" stroke-dasharray="264" stroke-dashoffset="5" transform="rotate(-90 70 80)"/>
+          <text x="70" y="76" fill="#F5EFC6" font-size="15" text-anchor="middle" font-family="Bodoni Moda">0.98</text>
+          <text x="70" y="92" fill="var(--text-dim)" font-size="8" text-anchor="middle">AUC</text>
+          <text x="70" y="138" fill="var(--text-dim)" font-size="9" text-anchor="middle">Model confidence</text>
+
+          <text x="150" y="48" fill="var(--text-dim)" font-size="9">Vehicles ranked by risk</text>
+          <rect x="150" y="56" width="200" height="18" fill="var(--surface-2)"/>
+          <rect x="150" y="56" width="170" height="18" fill="#A5BCD6"/>
+          <text x="156" y="69" fill="#231815" font-size="9">TRK-2291 — service now</text>
+
+          <rect x="150" y="80" width="200" height="18" fill="var(--surface-2)"/>
+          <rect x="150" y="80" width="110" height="18" fill="#A5BCD6" opacity="0.6"/>
+          <text x="156" y="93" fill="#F5EFC6" font-size="9">TRK-0748 — monitor</text>
+
+          <rect x="150" y="104" width="200" height="18" fill="var(--surface-2)"/>
+          <rect x="150" y="104" width="60" height="18" fill="#8B2530" opacity="0.7"/>
+          <text x="156" y="117" fill="#F5EFC6" font-size="9">TRK-1130 — healthy</text>
+
+          <line x1="0" y1="170" x2="360" y2="170" stroke="var(--line-strong)"/>
+          <text x="0" y="192" fill="var(--text-dim)" font-size="9">Sensor trend — last 30 days</text>
+          <polyline points="0,240 40,225 80,232 120,205 160,215 200,180 240,190 280,150 320,160 360,120" fill="none" stroke="#A5BCD6" stroke-width="2"/>
+        </svg>
+        <div class="chart-caption">Simplified from the deployed R-Shiny dashboard</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE STUDY 3: TVS DEALERSHIP ANALYTICS -->
+  <div class="case">
+    <div class="wrap case-grid">
+      <div>
+        <div class="case-tag">Decisionattic (now Dunboxed) · Power BI, DAX, ETL</div>
+        <h3>Turning 1,500 dealerships into a five-minute Monday briefing</h3>
+        <p>For a major automotive client, I analysed commercial data across 1,500+ TVS dealerships — pricing trends, performance patterns, operational inefficiencies — and built the Power BI dashboards regional managers used to run their daily, weekly and monthly sales reviews.</p>
+        <p>The real work wasn't the analysis; it was the translation. I architected the ETL pipelines that kept the data clean across interdependent systems, then built reports that turned "here are 40 columns" into a narrative a manager could act on in a morning stand-up, flagging anomalies before they became a problem worth escalating.</p>
+        <div class="meta">
+          <span>1,500+ dealership dataset</span>
+          <span>ETL pipeline ownership</span>
+          <span>5+ executive reports</span>
+        </div>
+      </div>
+      <div class="visual-panel">
+        <svg viewBox="0 0 360 260" width="100%">
+          <text x="0" y="18" fill="var(--text-dim)" font-size="10">Regional pricing &amp; performance — sample view</text>
+          <text x="0" y="46" fill="#F5EFC6" font-size="10">North</text>
+          <rect x="60" y="36" width="240" height="12" fill="var(--surface-2)"/>
+          <rect x="60" y="36" width="190" height="12" fill="#A5BCD6"/>
+          <text x="0" y="76" fill="#F5EFC6" font-size="10">South</text>
+          <rect x="60" y="66" width="240" height="12" fill="var(--surface-2)"/>
+          <rect x="60" y="66" width="150" height="12" fill="#A5BCD6" opacity="0.75"/>
+          <text x="0" y="106" fill="#F5EFC6" font-size="10">West</text>
+          <rect x="60" y="96" width="240" height="12" fill="var(--surface-2)"/>
+          <rect x="60" y="96" width="205" height="12" fill="#A5BCD6" opacity="0.9"/>
+          <text x="0" y="136" fill="#F5EFC6" font-size="10">East</text>
+          <rect x="60" y="126" width="240" height="12" fill="var(--surface-2)"/>
+          <rect x="60" y="126" width="95" height="12" fill="#8B2530"/>
+
+          <line x1="0" y1="158" x2="360" y2="158" stroke="var(--line-strong)"/>
+          <rect x="0" y="170" width="360" height="66" fill="var(--surface-2)" rx="2"/>
+          <text x="16" y="192" fill="#F5EFC6" font-size="10">⚑ Anomaly flagged — East region</text>
+          <text x="16" y="208" fill="var(--text-dim)" font-size="9">Pricing 12% below regional average for 3 weeks running</text>
+          <text x="16" y="224" fill="var(--accent)" font-size="9">Escalated to regional manager, Mon 08:00 review</text>
+        </svg>
+        <div class="chart-caption">Recreated for portfolio — underlying client data is confidential</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE STUDY 4: ECOTRACK -->
+  <div class="case reverse">
+    <div class="wrap case-grid">
+      <div>
+        <div class="case-tag">EcoTrack · Figma, published to Figma Community</div>
+        <h3>A design system built for a number people actually want to lower</h3>
+        <p>EcoTrack is a sustainability-tracking app I designed end to end: onboarding, a carbon-footprint tracker, and eco-habit dashboards, built as a full component-level design system rather than one-off screens. It's published on the Figma Community.</p>
+        <p>The interesting design constraint was emotional, not just informational: unlike most dashboards, the "good" direction on this data is down, not up. Colour, motion and hierarchy all had to reward reduction without turning into guilt or gamified noise — the same restraint a benchmarking tool needs when a brand's number goes the wrong way.</p>
+        <div class="meta">
+          <span>Design system</span>
+          <span>Data visualisation design</span>
+          <span>Onboarding &amp; habit UX</span>
+        </div>
+        <a class="link" href="https://www.figma.com/community/file/1624915529630169080/ecotrack-app-design-system" target="_blank" rel="noopener">View on Figma Community →</a>
+      </div>
+      <div class="visual-panel">
+        <svg viewBox="0 0 360 260" width="100%">
+          <rect x="0" y="0" width="360" height="260" fill="none"/>
+          <text x="0" y="18" fill="var(--text-dim)" font-size="10">Component tokens — EcoTrack</text>
+          <rect x="0" y="30" width="40" height="40" rx="6" fill="#8B2530"/>
+          <rect x="48" y="30" width="40" height="40" rx="6" fill="#A5BCD6"/>
+          <rect x="96" y="30" width="40" height="40" rx="6" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+          <text x="0" y="88" fill="var(--text-dim)" font-size="8">Primary / Accent / Surface</text>
+
+          <text x="0" y="120" fill="var(--text-dim)" font-size="9">Weekly footprint — kg CO₂e</text>
+          <polyline points="0,180 45,170 90,175 135,150 180,155 225,130 270,120 315,100 360,95" fill="none" stroke="#8B2530" stroke-width="2.5"/>
+          <circle cx="360" cy="95" r="4" fill="#8B2530"/>
+          <text x="300" y="86" fill="#8B2530" font-size="9">↓ 22% this month</text>
+
+          <rect x="0" y="200" width="170" height="46" rx="6" fill="var(--surface-2)"/>
+          <text x="12" y="220" fill="#F5EFC6" font-size="9">Habit streak</text>
+          <text x="12" y="236" fill="var(--accent)" font-size="13" font-family="Bodoni Moda">14 days</text>
+          <rect x="190" y="200" width="170" height="46" rx="6" fill="var(--surface-2)"/>
+          <text x="202" y="220" fill="#F5EFC6" font-size="9">Onboarding</text>
+          <text x="202" y="236" fill="var(--accent-2)" font-size="13" font-family="Bodoni Moda">4 steps</text>
+        </svg>
+        <div class="chart-caption">Component sheet, recreated from the published Figma file</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE STUDY 5: PROJECT NUCLEUS / TECHWAVE -->
+  <div class="case">
+    <div class="wrap case-grid">
+      <div>
+        <div class="case-tag">Project Nucleus · MSc group project — SAP S/4HANA, Figma prototype</div>
+        <h3>Designing the interface for a system that isn't allowed to lie</h3>
+        <p>TechWave is a fictional logistics company built for a coursework brief, but the problem was real: four disconnected regional systems, 14% duplicate customer records, and a 46-day order-to-invoice cycle. As <strong>System Design Lead</strong> on a four-person team, I owned the Order-to-Cash cycle — designing and prototyping the SAP Fiori interface a sales, warehouse or finance user would actually click through, from quotation to cleared payment.</p>
+        <p>The constraint that shaped every screen: nothing could be typed twice, and nothing could be hidden. Each of the six documents in the chain — quotation, order, delivery, goods issue, billing, payment — had to visibly inherit from the one before it, so a credit block or a pricing error was traceable on the screen itself, not buried in a report. I also designed the exception path: what a user sees when the system refuses an order, who it routes to, and what stays on the record permanently.</p>
+        <div class="meta">
+          <span>Role-based Fiori launchpads</span>
+          <span>Document-chain interface design</span>
+          <span>Exception &amp; governance UX</span>
+          <span>Group project — System Design Lead</span>
+        </div>
+        <a class="link" href="https://www.figma.com/design/yIo6NlIsVFh7nBjvjuelZt/TechWave-S-4HANA-O2C-%E2%80%94-Top-Tier-Prototype-Mockup?node-id=0-1" target="_blank" rel="noopener">View the Figma prototype →</a>
+      </div>
+      <div class="visual-panel">
+        <svg viewBox="0 0 360 260" width="100%">
+          <text x="0" y="16" fill="var(--text-dim)" font-size="10">Order-to-Cash document chain</text>
+          <!-- chain of 6 nodes -->
+          <g font-size="8" fill="#F5EFC6">
+            <circle cx="18" cy="46" r="12" fill="#A5BCD6"/><text x="18" y="49" text-anchor="middle" fill="#231815" font-size="8">1</text>
+            <text x="0" y="70" font-size="7" fill="var(--text-dim)">Quote</text>
+            <line x1="30" y1="46" x2="58" y2="46" stroke="var(--line-strong)"/>
+            <circle cx="70" cy="46" r="12" fill="#A5BCD6"/><text x="70" y="49" text-anchor="middle" fill="#231815" font-size="8">2</text>
+            <text x="52" y="70" font-size="7" fill="var(--text-dim)">Order</text>
+            <line x1="82" y1="46" x2="110" y2="46" stroke="var(--line-strong)"/>
+            <circle cx="122" cy="46" r="12" fill="#A5BCD6"/><text x="122" y="49" text-anchor="middle" fill="#231815" font-size="8">3</text>
+            <text x="98" y="70" font-size="7" fill="var(--text-dim)">Delivery</text>
+            <line x1="134" y1="46" x2="162" y2="46" stroke="var(--line-strong)"/>
+            <circle cx="174" cy="46" r="12" fill="#8B2530"/><text x="174" y="49" text-anchor="middle" fill="#231815" font-size="8">4</text>
+            <text x="150" y="70" font-size="7" fill="var(--text-dim)">Goods issue</text>
+            <line x1="186" y1="46" x2="214" y2="46" stroke="var(--line-strong)"/>
+            <circle cx="226" cy="46" r="12" fill="#A5BCD6"/><text x="226" y="49" text-anchor="middle" fill="#231815" font-size="8">5</text>
+            <text x="208" y="70" font-size="7" fill="var(--text-dim)">Billing</text>
+            <line x1="238" y1="46" x2="266" y2="46" stroke="var(--line-strong)"/>
+            <circle cx="278" cy="46" r="12" fill="#8B2530"/><text x="278" y="49" text-anchor="middle" fill="#231815" font-size="8">6</text>
+            <text x="256" y="70" font-size="7" fill="var(--text-dim)">Payment</text>
+          </g>
+
+          <line x1="0" y1="90" x2="360" y2="90" stroke="var(--line-strong)"/>
+
+          <text x="0" y="112" fill="var(--text-dim)" font-size="9">Exception — order 20003318</text>
+          <rect x="0" y="122" width="360" height="60" fill="var(--surface-2)" rx="2"/>
+          <text x="14" y="142" fill="#F5EFC6" font-size="9">⚑ Credit limit exceeded — £2,500 over</text>
+          <text x="14" y="158" fill="var(--text-dim)" font-size="8">Routed to Credit Controller · Finance TWUK</text>
+          <text x="14" y="172" fill="var(--accent)" font-size="8">SLA: 4 working hours · reason code stays on record</text>
+
+          <text x="0" y="204" fill="var(--text-dim)" font-size="9">O2C cycle time — before vs. designed</text>
+          <text x="0" y="224" fill="#F5EFC6" font-size="10">Today</text>
+          <rect x="60" y="214" width="280" height="12" fill="var(--surface-2)"/>
+          <rect x="60" y="214" width="280" height="12" fill="#A5BCD6" opacity="0.5"/>
+          <text x="345" y="224" fill="var(--text-dim)" font-size="8" text-anchor="end">46d</text>
+          <text x="0" y="246" fill="#F5EFC6" font-size="10">Target</text>
+          <rect x="60" y="236" width="280" height="12" fill="var(--surface-2)"/>
+          <rect x="60" y="236" width="182" height="12" fill="#A5BCD6"/>
+          <text x="345" y="246" fill="var(--text-dim)" font-size="8" text-anchor="end">30d</text>
+        </svg>
+        <div class="chart-caption">Recreated from the group's prototype and presentation, not client data</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="toolkit">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Toolkit</h2>
+      <p>The skill set sits across both sides of the data-to-interface problem — which is the point.</p>
+    </div>
+    <div class="toolkit-grid">
+      <div class="toolkit-card">
+        <h4>Design &amp; research</h4>
+        <ul>
+          <li>Figma — wireframes to high-fidelity</li>
+          <li>Design systems &amp; prototyping</li>
+          <li>Data visualisation design</li>
+          <li>User research fundamentals (HCI, IIT Delhi)</li>
+        </ul>
+      </div>
+      <div class="toolkit-card">
+        <h4>Data &amp; analytics</h4>
+        <ul>
+          <li>Power BI, DAX, Power Query</li>
+          <li>Python (Pandas, NumPy), SQL, R</li>
+          <li>Regression, classification, clustering</li>
+          <li>ETL pipelines &amp; data modelling</li>
+        </ul>
+      </div>
+      <div class="toolkit-card">
+        <h4>Delivery</h4>
+        <ul>
+          <li>Azure Databricks, R-Shiny</li>
+          <li>Git, Jira, Miro</li>
+          <li>Stakeholder reporting</li>
+          <li>English (C1), Hindi, Malayalam, French</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Credentials</h2>
+      <p>Formal grounding behind the practical work.</p>
+    </div>
+    <div class="cred-grid">
+      <div class="cred-item">
+        <div class="when">Jul – Oct 2025</div>
+        <h4>Human-Computer Interaction</h4>
+        <p>NPTEL, IIIT Delhi — user-centred design principles and interaction fundamentals.</p>
+      </div>
+      <div class="cred-item">
+        <div class="when">Mar 2026 – 2027 (expected)</div>
+        <h4>MSc Management of Information Systems &amp; Technology</h4>
+        <p>Coventry University, UK.</p>
+      </div>
+      <div class="cred-item">
+        <div class="when">2018 – 2022</div>
+        <h4>B.Tech, Computer Science &amp; Engineering</h4>
+        <p>APJ Abdul Kalam Technological University, Kerala, India.</p>
+      </div>
+      <div class="cred-item">
+        <div class="when">Applied</div>
+        <h4>Azure Databricks &amp; Google Compute Engine</h4>
+        <p>Applied through academic and professional data engineering projects; Coursera-certified on GCE architecture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <h2>Let's talk about Discover.</h2>
+      <div class="footer-links">
+        <a href="mailto:REPLACE-WITH-YOUR-EMAIL">Email</a>
+        <a href="https://www.linkedin.com/in/jayalakshmi99" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/jk777tannie" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-note">
+      Based in Warwick, UK. Currently on a Student Visa (eligible to work up to 20 hrs/week), moving to full UK Graduate Visa rights on MSc completion in 2027 — open to Skilled Worker sponsorship for the right role.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
